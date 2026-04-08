@@ -23,6 +23,7 @@ CREATE TABLE `students` (
   `year` int(11) DEFAULT 1,
   `gpa` decimal(3,2) DEFAULT 0.00,
   `avatar` varchar(10) DEFAULT NULL,
+  `password` varchar(255) DEFAULT 'password123',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -58,20 +59,19 @@ CREATE TABLE `enrollments` (
   FOREIGN KEY (`courseId`) REFERENCES `courses` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- --------------------------------------------------------
 -- Dumping data for table `students`
 -- --------------------------------------------------------
-INSERT INTO `students` (`id`, `firstName`, `lastName`, `email`, `major`, `year`, `gpa`, `avatar`) VALUES
-(1, 'Ava', 'Martinez', 'ava.martinez@university.edu', 'Computer Science', 3, 1.25, 'AM'),
-(2, 'Liam', 'Chen', 'liam.chen@university.edu', 'Data Science', 2, 1.50, 'LC'),
-(3, 'Sofia', 'Patel', 'sofia.patel@university.edu', 'Electrical Engineering', 4, 1.15, 'SP'),
-(4, 'Noah', 'Williams', 'noah.williams@university.edu', 'Mathematics', 1, 2.00, 'NW'),
-(5, 'Emma', 'Johnson', 'emma.johnson@university.edu', 'Computer Science', 2, 1.75, 'EJ'),
-(6, 'James', 'Kim', 'james.kim@university.edu', 'Physics', 3, 1.80, 'JK'),
-(7, 'Olivia', 'Brown', 'olivia.brown@university.edu', 'Data Science', 4, 1.10, 'OB'),
-(8, 'Ethan', 'Davis', 'ethan.davis@university.edu', 'Computer Science', 1, 2.25, 'ED'),
-(9, 'John', 'Doe', 'john.doe@university.edu', 'Computer Science', 1, 0.00, 'JD'),
-(10, 'Sarah', 'Connor', 'sarah.connor@university.edu', 'Robotics', 2, 0.00, 'SC');
+INSERT INTO `students` (`id`, `firstName`, `lastName`, `email`, `major`, `year`, `gpa`, `avatar`, `password`) VALUES
+(1, 'Ava', 'Martinez', 'ava.martinez@university.edu', 'Computer Science', 3, 1.25, 'AM', 'password123'),
+(2, 'Liam', 'Chen', 'liam.chen@university.edu', 'Data Science', 2, 1.50, 'LC', 'password123'),
+(3, 'Sofia', 'Patel', 'sofia.patel@university.edu', 'Electrical Engineering', 4, 1.15, 'SP', 'password123'),
+(4, 'Noah', 'Williams', 'noah.williams@university.edu', 'Mathematics', 1, 2.00, 'NW', 'password123'),
+(5, 'Emma', 'Johnson', 'emma.johnson@university.edu', 'Computer Science', 2, 1.75, 'EJ', 'password123'),
+(6, 'James', 'Kim', 'james.kim@university.edu', 'Physics', 3, 1.80, 'JK', 'password123'),
+(7, 'Olivia', 'Brown', 'olivia.brown@university.edu', 'Data Science', 4, 1.10, 'OB', 'password123'),
+(8, 'Ethan', 'Davis', 'ethan.davis@university.edu', 'Computer Science', 1, 2.25, 'ED', 'password123'),
+(9, 'John', 'Doe', 'john.doe@university.edu', 'Computer Science', 1, 0.00, 'JD', 'password123'),
+(10, 'Sarah', 'Connor', 'sarah.connor@university.edu', 'Robotics', 2, 0.00, 'SC', 'password123');
 
 -- --------------------------------------------------------
 -- Dumping data for table `courses`
